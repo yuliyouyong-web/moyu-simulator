@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>实习摸鱼模拟器</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="game"></canvas>
+
+  <button id="sound-btn" class="sound-btn" type="button" aria-label="关闭背景音乐">音乐</button>
+
+  <div id="hud">
+    <div class="hud-item">
+      <span class="hud-num" id="score">0</span>
+      <span class="hud-label">摸鱼值</span>
+    </div>
+    <div class="hud-item">
+      <span class="hud-num hud-time" id="time">0:00</span>
+      <span class="hud-label">摸鱼时长</span>
+    </div>
+    <div class="hud-item">
+      <span class="hud-strikes" id="strikes">○ ○ ○</span>
+      <span class="hud-label">警告</span>
+    </div>
+  </div>
+
+  <div id="goal">
+    <div id="goal-text">第 1 关 · 新人报到</div>
+    <div id="goal-bar"><div id="goal-fill"></div></div>
+  </div>
+
+  <div id="combo" class="hidden">压哨成功 · 连击 x<span id="combo-n">1</span></div>
+
+  <div id="start-overlay" class="overlay">
+    <div class="panel">
+      <div class="boss-emoji"></div>
+      <h1 class="title">实习摸鱼<br>模拟器</h1>
+      <p class="subtitle">按住屏幕 = 摸鱼玩手机<br>松手 = 装忙敲代码</p>
+      <p class="goal-tip">5 关剧情 + 无尽模式<br>钉邮试探、无声偷袭、HR 巡场……<br>被看到手机 3 次，直接抬走</p>
+      <button id="start-btn" class="btn btn-primary">开始摸鱼</button>
+      <p class="version" id="version"></p>
+    </div>
+  </div>
+
+  <div id="select-overlay" class="overlay hidden">
+    <div class="panel panel-wide">
+      <h2 class="panel-title">选择关卡</h2>
+      <div id="lv-list"></div>
+      <button id="select-back" class="btn btn-ghost">返回</button>
+    </div>
+  </div>
+
+  <div id="clear-overlay" class="overlay hidden">
+    <div class="panel">
+      <h2 class="clear-title" id="clear-title">过关</h2>
+      <p class="over-score"><span id="clear-score">0</span> 摸鱼值</p>
+      <p class="over-cat" id="clear-cat"></p>
+      <p class="over-comment" id="clear-comment"></p>
+      <button id="next-btn" class="btn btn-primary">下一关</button>
+      <button id="clear-save-btn" class="btn btn-ghost">保存战绩图</button>
+      <button id="clear-retry-btn" class="btn btn-ghost">重玩本关</button>
+      <button id="clear-select-btn" class="btn btn-ghost">选关</button>
+    </div>
+  </div>
+
+  <div id="over-overlay" class="overlay hidden">
+    <div class="panel">
+      <h2 class="over-title" id="ending-title">被优化了</h2>
+      <p class="over-score"><span id="final-score">0</span> 摸鱼值</p>
+      <p class="over-best" id="new-record">新纪录！</p>
+      <p class="over-cat">累计摸鱼 <span id="final-time">0:00</span> · 最高连击 x<span id="final-combo">0</span></p>
+      <p class="over-comment" id="over-comment"></p>
+      <button id="save-btn" class="btn btn-primary">保存战绩图</button>
+      <button id="retry-btn" class="btn btn-ghost">再摸一局</button>
+      <button id="over-select-btn" class="btn btn-ghost">选关</button>
+    </div>
+  </div>
+
+  <div id="img-overlay" class="overlay hidden">
+    <div class="panel panel-img">
+      <img id="result-img" alt="战绩图">
+      <p class="img-tip">长按图片保存，发笔记晒出你的摸鱼战绩</p>
+      <button id="img-close" class="btn btn-ghost">关闭</button>
+    </div>
+  </div>
+
+  <div id="toast" class="hidden"></div>
+</div>
+<script src="./bgm-data.js"></script>
+<script src="./game.js"></script>
+</body>
+</html>
